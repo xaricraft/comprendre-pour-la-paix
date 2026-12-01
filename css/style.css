@@ -215,3 +215,45 @@ nav a.actif {
     color: #4A5B68;
     margin-bottom: 24px;
 }
+
+/* Quiz */
+.question {
+    margin: 0 0 20px;
+}
+
+.question legend {
+    font-weight: bold;
+    padding: 0 4px;
+}
+
+.question label {
+    display: block;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+.question input[type="radio"]:focus-visible {
+    outline: 3px solid #00689D;
+    outline-offset: 2px;
+}
+
+input.bouton {
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.score {
+    font-size: 28px;
+    font-weight: bold;
+    color: #00689D;
+}
+
+/* Correction : une bordure de couleur + le texte "bonne/mauvaise réponse"
+   (on ne se fie pas qu'à la couleur, pour l'accessibilité) */
+.question.juste {
+    border-left: 6px solid #1E7B34;
+}
+
+.question.faux {
+    border-left: 6px solid #B3261E;
+}

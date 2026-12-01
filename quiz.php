@@ -1,0 +1,62 @@
+<?php
+// On récupère le tableau $questions (les 10 questions du quiz)
+include_once "php/questions.php";
+?>
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Quiz - Comprendre pour la paix</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html"><img src="images/logov.png" alt="Logo du site" class="logov"></a>
+        <nav>
+            <ul>
+                <li><a href="chronologie.html">Chronologie</a></li>
+                <li><a href="chiffres.html">Chiffres &amp; Carte</a></li>
+                <li><a href="points-de-vue.html">Points de vue</a></li>
+                <li><a href="droit.html">Droit</a></li>
+                <li><a href="verifier.html">Vérifier</a></li>
+                <li><a href="agir.html">Agir</a></li>
+                <li><a href="quiz.php" class="actif">Quiz</a></li>
+                <li><a
+                        href="https://www.agenda-2030.fr/17-objectifs-de-developpement-durable/article/odd16-promouvoir-l-avenement-de-societes-pacifiques-et-ouvertes-aux-fins-du">ODD
+                        16</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Quiz</h1>
+        <p>10 questions pour tester ce que tu as retenu. Chaque réponse est expliquée et sourcée après validation.</p>
+
+        <!-- Les réponses sont envoyées au composant correction.php -->
+        <form action="./correction.php" method="post">
+            <?php
+            // Une question = un fieldset. $i est le numéro de la question (0 = première).
+            foreach ($questions as $i => $uneQuestion) {
+                echo "<fieldset class=\"bloc question\">";
+                echo "<legend>Question " . ($i + 1) . " : " . $uneQuestion["question"] . "</legend>";
+
+                // Un bouton radio par choix. Les radios d'une même question ont le même name (q0, q1...).
+                // La value est la position du choix : 0, 1, 2 ou 3.
+                foreach ($uneQuestion["choix"] as $j => $unChoix) {
+                    echo "<label><input type=\"radio\" name=\"q" . $i . "\" value=\"" . $j . "\" /> " . $unChoix . "</label>";
+                }
+
+                echo "</fieldset>";
+            }
+            ?>
+            <input type="submit" class="bouton" value="Valider mes réponses" />
+        </form>
+    </main>
+    <footer>
+        <p>SAÉ - ODD16 - Comprendre pour la paix.</p>
+    </footer>
+</body>
+
+</html>
