@@ -183,3 +183,35 @@ nav a.actif {
         padding: 20px;
     }
 }
+/* Filtres de la chronologie */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-bottom: 8px;
+}
+
+.filtres label {
+    font-weight: bold;
+}
+
+.filtres select {
+    padding: 8px 12px;
+    border: 1px solid #CFDAE2;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #10222F;
+    font-size: 16px;
+}
+
+.filtres select:focus {
+    outline: 3px solid #00689D;
+    outline-offset: 2px;
+}
+
+#compteur {
+    font-size: 14px;
+    color: #4A5B68;
+    margin-bottom: 24px;
+}
