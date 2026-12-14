@@ -257,3 +257,29 @@ input.bouton {
 .question.faux {
     border-left: 6px solid #B3261E;
 }
+
+/* Carte interactive (Leaflet) : la carte a besoin d'une hauteur fixe pour s'afficher */
+#carte {
+    height: 450px;
+    border: 1px solid #CFDAE2;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+.lieux {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.lieu h3 {
+    margin: 0 0 8px;
+}
+
+@media (max-width: 768px) {
+    #carte {
+        height: 320px;
+    }
+}

@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Chiffres &amp; Carte - Comprendre pour la paix</title>
+    <!-- Style de la bibliothèque Leaflet (carte interactive) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -61,10 +64,44 @@
                 <p class="source">Source : <a href="https://www.ochaopt.org/content/humanitarian-situation-report-2-october-2026">OCHA, rapport du 2 octobre 2026</a></p>
             </article>
         </div>
+
+        <h2>Carte du territoire</h2>
+        <p>Cliquez sur un marqueur (ou utilisez la touche Tab puis Entrée) pour lire la description d'un lieu. La même liste est affichée sous la carte.</p>
+        <div id="carte" aria-label="Carte d'Israël, de Gaza et de la Cisjordanie"></div>
+
+        <!-- Les lieux de la carte. Le JavaScript lit data-lat (latitude) et data-lng (longitude)
+             pour placer un marqueur. Sans JavaScript, cette liste reste lisible. -->
+        <ul class="lieux">
+            <li class="lieu bloc" data-lat="31.45" data-lng="34.40">
+                <h3>Bande de Gaza</h3>
+                <p>Territoire palestinien d'environ 365 km² au bord de la Méditerranée, entre Israël et l'Égypte. Environ 2,1 millions d'habitants. Contrôlée par le Hamas à partir de 2007.</p>
+            </li>
+            <li class="lieu bloc" data-lat="31.95" data-lng="35.25">
+                <h3>Cisjordanie</h3>
+                <p>Territoire palestinien occupé par Israël depuis la guerre de 1967. Depuis les accords d'Oslo (1993-1995), l'Autorité palestinienne administre une partie de ce territoire.</p>
+            </li>
+            <li class="lieu bloc" data-lat="31.778" data-lng="35.235">
+                <h3>Jérusalem</h3>
+                <p>Ville au statut contesté. Israël la considère comme sa capitale. Les Palestiniens revendiquent Jérusalem-Est comme capitale de leur futur État. Pour l'ONU, Jérusalem-Est est un territoire occupé.</p>
+            </li>
+            <li class="lieu bloc" data-lat="31.245" data-lng="34.257">
+                <h3>Point de passage de Rafah</h3>
+                <p>Passage entre la bande de Gaza et l'Égypte. Il sert à l'entrée de l'aide humanitaire et à la sortie de personnes, quand il est ouvert.</p>
+            </li>
+            <li class="lieu bloc" data-lat="31.228" data-lng="34.284">
+                <h3>Point de passage de Kerem Shalom</h3>
+                <p>Passage entre Israël et la bande de Gaza, utilisé pour faire entrer les marchandises et l'aide humanitaire.</p>
+            </li>
+        </ul>
+        <p class="source">Sources : <a href="https://www.ochaopt.org/">OCHA, territoire palestinien occupé</a>. Fond de carte : © contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
     </main>
     <footer>
         <p>SAÉ - ODD16 - Comprendre pour la paix.</p>
     </footer>
+    <!-- D'abord la bibliothèque Leaflet, ensuite notre script qui l'utilise -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/carte.js"></script>
 </body>
 
 </html>
