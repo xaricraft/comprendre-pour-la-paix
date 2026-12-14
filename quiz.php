@@ -58,6 +58,7 @@ include_once "php/questions.php";
     </main>
     <footer>
         <p>SAÉ - ODD16 - Comprendre pour la paix.</p>
+        <p><a href="sources.html">Sources</a> · <a href="a-propos.html">À propos</a></p>
     </footer>
 </body>
 

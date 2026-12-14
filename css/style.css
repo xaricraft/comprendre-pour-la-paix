@@ -283,3 +283,21 @@ input.bouton {
         height: 320px;
     }
 }
+
+/* Liens du pied de page (Sources, À propos) */
+footer a {
+    color: #00689D;
+}
+
+/* Listes des pages Sources et À propos */
+.bloc ul {
+    padding-left: 20px;
+}
+
+.bloc li {
+    margin-bottom: 8px;
+}
+
+.bloc h2 {
+    margin-top: 0;
+}
