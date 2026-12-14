@@ -301,3 +301,77 @@ footer a {
 .bloc h2 {
     margin-top: 0;
 }
+
+/* ===== Accessibilité ===== */
+
+/* Lien "Aller au contenu" : caché hors de l'écran, il apparaît quand on arrive dessus avec Tab */
+.lien-evitement {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    padding: 10px 16px;
+    background-color: #10222F;
+    color: #FFFFFF;
+    border-radius: 6px;
+    z-index: 2000;
+}
+
+.lien-evitement:focus {
+    left: 8px;
+}
+
+/* Contour bien visible sur tout élément atteint au clavier */
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+    outline: 3px solid #00689D;
+    outline-offset: 2px;
+}
+
+/* Si l'utilisateur a demandé moins d'animations dans son système, on les coupe */
+@media (prefers-reduced-motion: reduce) {
+    .bouton {
+        transition: none;
+    }
+
+    .bouton:hover {
+        transform: none;
+    }
+}
+
+/* ===== Responsive ===== */
+
+/* Le logo ne dépasse jamais la largeur de l'écran */
+.logov {
+    max-width: 100%;
+}
+
+/* Le menu passe à la ligne au lieu de déborder */
+nav ul {
+    flex-wrap: wrap;
+}
+
+/* Écrans moyens (tablettes, petits portables) : logo au-dessus du menu */
+@media (max-width: 1200px) {
+    header {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    nav ul {
+        gap: 12px 28px;
+        justify-content: center;
+    }
+}
+
+/* Petits écrans : logo plus petit, chiffres un peu moins grands */
+@media (max-width: 480px) {
+    .logov {
+        width: 220px;
+    }
+
+    .valeur {
+        font-size: 32px;
+    }
+}

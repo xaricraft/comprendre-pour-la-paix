@@ -13,9 +13,10 @@ include_once "php/questions.php";
 </head>
 
 <body>
+    <a href="#contenu" class="lien-evitement">Aller au contenu</a>
     <header>
-        <a href="index.html"><img src="images/logov.png" alt="Logo du site" class="logov"></a>
-        <nav>
+        <a href="index.html"><img src="images/logov.png" alt="Comprendre pour la paix, retour à l'accueil" class="logov"></a>
+        <nav aria-label="Menu principal">
             <ul>
                 <li><a href="chronologie.html">Chronologie</a></li>
                 <li><a href="chiffres.html">Chiffres &amp; Carte</a></li>
@@ -23,14 +24,14 @@ include_once "php/questions.php";
                 <li><a href="droit.html">Droit</a></li>
                 <li><a href="verifier.html">Vérifier</a></li>
                 <li><a href="agir.html">Agir</a></li>
-                <li><a href="quiz.php" class="actif">Quiz</a></li>
+                <li><a href="quiz.php" class="actif" aria-current="page">Quiz</a></li>
                 <li><a
                         href="https://www.agenda-2030.fr/17-objectifs-de-developpement-durable/article/odd16-promouvoir-l-avenement-de-societes-pacifiques-et-ouvertes-aux-fins-du">ODD
                         16</a></li>
             </ul>
         </nav>
     </header>
-    <main>
+    <main id="contenu">
         <h1>Quiz</h1>
         <p>10 questions pour tester ce que tu as retenu. Chaque réponse est expliquée et sourcée après validation.</p>
 

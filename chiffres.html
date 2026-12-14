@@ -12,12 +12,13 @@
 </head>
 
 <body>
+    <a href="#contenu" class="lien-evitement">Aller au contenu</a>
     <header>
-        <a href="index.html"><img src="images/logov.png" alt="Logo du site" class="logov"></a>
-        <nav>
+        <a href="index.html"><img src="images/logov.png" alt="Comprendre pour la paix, retour à l'accueil" class="logov"></a>
+        <nav aria-label="Menu principal">
             <ul>
                 <li><a href="chronologie.html">Chronologie</a></li>
-                <li><a href="chiffres.html" class="actif">Chiffres &amp; Carte</a></li>
+                <li><a href="chiffres.html" class="actif" aria-current="page">Chiffres &amp; Carte</a></li>
                 <li><a href="points-de-vue.html">Points de vue</a></li>
                 <li><a href="droit.html">Droit</a></li>
                 <li><a href="verifier.html">Vérifier</a></li>
@@ -29,7 +30,7 @@
             </ul>
         </nav>
     </header>
-    <main>
+    <main id="contenu">
         <h1>Chiffres &amp; Carte</h1>
         <p>Les chiffres relatifs à Gaza viennent du ministère de la Santé de Gaza, dirigé par le Hamas, tels que les rapportent l'AFP et l'OCHA. Chaque chiffre est daté et attribué à sa source.</p>
         <div class="chiffres">
@@ -67,7 +68,7 @@
 
         <h2>Carte du territoire</h2>
         <p>Cliquez sur un marqueur (ou utilisez la touche Tab puis Entrée) pour lire la description d'un lieu. La même liste est affichée sous la carte.</p>
-        <div id="carte" aria-label="Carte d'Israël, de Gaza et de la Cisjordanie"></div>
+        <div id="carte" role="region" aria-label="Carte d'Israël, de Gaza et de la Cisjordanie"></div>
 
         <!-- Les lieux de la carte. Le JavaScript lit data-lat (latitude) et data-lng (longitude)
              pour placer un marqueur. Sans JavaScript, cette liste reste lisible. -->
