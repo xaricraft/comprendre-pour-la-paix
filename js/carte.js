@@ -23,6 +23,21 @@ lieux.forEach(function (lieu) {
     const titre = lieu.querySelector("h3").textContent;
     const texte = lieu.querySelector("p").textContent;
 
-    const marqueur = L.marker([latitude, longitude], { title: titre, alt: titre }).addTo(carte);
+    // Par défaut, l'épingle est posée sur le vrai lieu.
+    let positionEpingle = [latitude, longitude];
+
+    // Cas spécial (Rafah et Kerem Shalom, trop proches) : si le lieu a data-epingle-lat,
+    // on pose l'épingle un peu plus loin, et on la relie au vrai lieu.
+    if (lieu.dataset.epingleLat) {
+        positionEpingle = [parseFloat(lieu.dataset.epingleLat), parseFloat(lieu.dataset.epingleLng)];
+
+        // Un petit point bleu sur la position exacte (on ne peut pas cliquer dessus)
+        L.circleMarker([latitude, longitude], { radius: 4, color: "#00689D", fillOpacity: 1, interactive: false }).addTo(carte);
+
+        // Un trait en pointillés entre l'épingle et le point exact
+        L.polyline([positionEpingle, [latitude, longitude]], { color: "#00689D", weight: 2, dashArray: "4 4", interactive: false }).addTo(carte);
+    }
+
+    const marqueur = L.marker(positionEpingle, { title: titre, alt: titre }).addTo(carte);
     marqueur.bindPopup("<strong>" + titre + "</strong><br>" + texte);
 });

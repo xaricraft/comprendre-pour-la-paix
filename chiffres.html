@@ -73,7 +73,9 @@
         <div id="carte" role="region" aria-label="Carte d'Israël, de Gaza et de la Cisjordanie"></div>
 
         <!-- Les lieux de la carte. Le JavaScript lit data-lat (latitude) et data-lng (longitude)
-             pour placer un marqueur. Sans JavaScript, cette liste reste lisible. -->
+             pour placer un marqueur. Sans JavaScript, cette liste reste lisible.
+             Rafah et Kerem Shalom sont trop proches (3 km) : data-epingle-lat/lng donne une position
+             décalée pour l'épingle, reliée par un trait au vrai lieu. -->
         <ul class="lieux">
             <li class="lieu bloc" data-lat="31.45" data-lng="34.40">
                 <h3>Bande de Gaza</h3>
@@ -90,12 +92,12 @@
                 <p>Ville au statut contesté. Israël la considère comme sa capitale. Les Palestiniens revendiquent Jérusalem-Est comme capitale de leur futur État. En 1980, le Conseil de sécurité de l'ONU a refusé de reconnaître la loi israélienne qui change le statut de la ville (résolution 478).</p>
                 <p class="source">Source : <a href="https://www.un.org/unispal/?p=187506">ONU, résolution 478 (1980)</a></p>
             </li>
-            <li class="lieu bloc" data-lat="31.245" data-lng="34.257">
+            <li class="lieu bloc" data-lat="31.245" data-lng="34.257" data-epingle-lat="31.15" data-epingle-lng="34.12">
                 <h3>Point de passage de Rafah</h3>
                 <p>Passage entre la bande de Gaza et l'Égypte. Il ouvre et ferme selon les périodes. Il a rouvert de façon limitée le 2 février 2026, surtout pour des évacuations médicales.</p>
                 <p class="source">Source : <a href="https://www.ochaopt.org/content/humanitarian-situation-update-357-gaza-strip">OCHA, mise à jour n° 357</a></p>
             </li>
-            <li class="lieu bloc" data-lat="31.228" data-lng="34.284">
+            <li class="lieu bloc" data-lat="31.228" data-lng="34.284" data-epingle-lat="31.15" data-epingle-lng="34.45">
                 <h3>Point de passage de Kerem Shalom</h3>
                 <p>Passage entre Israël et la bande de Gaza, Selon l'OCHA, c'est le seul point de passage pour les marchandises (fin septembre 2026).</p>
                 <p class="source">Source : <a href="https://www.ochaopt.org/content/humanitarian-situation-report-2-october-2026">OCHA, rapport du 2 octobre 2026</a></p>
