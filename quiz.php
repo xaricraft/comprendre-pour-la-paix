@@ -36,21 +36,23 @@ include_once "php/questions.php";
 
         <!-- Les réponses sont envoyées au composant correction.php -->
         <form action="./correction.php" method="post">
-            <?php
-            // Une question = un fieldset. $i est le numéro de la question (0 = première).
-            foreach ($questions as $i => $uneQuestion) {
-                echo "<fieldset class=\"bloc question\">";
-                echo "<legend>Question " . ($i + 1) . " : " . $uneQuestion["question"] . "</legend>";
 
-                // Un bouton radio par choix. Les radios d'une même question ont le même name (q0, q1...).
-                // La value est la position du choix : 0, 1, 2 ou 3.
-                foreach ($uneQuestion["choix"] as $j => $unChoix) {
-                    echo "<label><input type=\"radio\" name=\"q" . $i . "\" value=\"" . $j . "\" /> " . $unChoix . "</label>";
-                }
+            <?php // Une question = un fieldset. $i est le numéro de la question (0 = première). ?>
+            <?php foreach ($questions as $i => $uneQuestion): ?>
+                <fieldset class="bloc question">
+                    <legend>Question <?= $i + 1 ?> : <?= $uneQuestion["question"] ?></legend>
 
-                echo "</fieldset>";
-            }
-            ?>
+                    <!-- Un bouton radio par choix. Les radios d'une même question ont le même name (q0, q1...).
+                         La value est la position du choix : 0, 1, 2 ou 3. -->
+                    <?php foreach ($uneQuestion["choix"] as $j => $unChoix): ?>
+                        <label>
+                            <input type="radio" name="q<?= $i ?>" value="<?= $j ?>" />
+                            <?= $unChoix ?>
+                        </label>
+                    <?php endforeach; ?>
+                </fieldset>
+            <?php endforeach; ?>
+
             <input type="submit" class="bouton" value="Valider mes réponses" />
         </form>
     </main>
