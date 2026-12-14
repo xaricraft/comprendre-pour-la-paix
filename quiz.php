@@ -8,6 +8,8 @@ include_once "php/questions.php";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Quiz de 10 questions pour tester ce que tu as retenu sur le conflit, avec correction et explications sourcées.">
+    <link rel="icon" href="images/logov.png">
     <title>Quiz - Comprendre pour la paix</title>
     <link rel="stylesheet" href="css/style.css">
 </head>

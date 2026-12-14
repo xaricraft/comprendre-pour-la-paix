@@ -8,6 +8,8 @@ include_once "php/questions.php";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Correction du quiz Comprendre pour la paix : ton score et l'explication sourcée de chaque réponse.">
+    <link rel="icon" href="images/logov.png">
     <title>Correction du quiz - Comprendre pour la paix</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
